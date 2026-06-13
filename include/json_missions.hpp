@@ -1,6 +1,8 @@
+#pragma once
+
 #include <nlohmann/json.hpp>
 
-nlohmann::json missionTakeoffJson = {
+inline const nlohmann::json missionTakeoffJson = {
     {"missionsType", "MissionsTakeoff"},
     {"datasets", {
         {"takeoff_relative_altitude", 4.0},
@@ -8,7 +10,7 @@ nlohmann::json missionTakeoffJson = {
     }}
 };
 
-nlohmann::json missionLandJson = {
+inline const nlohmann::json missionLandJson = {
     {"missionsType", "MissionsLand"},
     {"datasets", {
         {"landing_detection_time", 1},
@@ -16,22 +18,22 @@ nlohmann::json missionLandJson = {
     }}
 };
 
-nlohmann::json missionQRLandJson = {
+inline const nlohmann::json missionQRLandJson = {
     {"missionsType", "MissionsQRLandV2"},
     {"datasets", nullptr}
 };
 
-nlohmann::json missionsDroneDirectPursuitCarJson = {
+inline const nlohmann::json missionsDroneDirectPursuitCarJson = {
     {"missionsType", "MissionsDroneDirectPursuitCar"},
     {"datasets", nullptr}
 };
 
-nlohmann::json missionsSimpleJson = {
+inline const nlohmann::json missionsSimpleJson = {
     {"missionsType", "MissionsSimple"},
     {"datasets", nullptr}
 };
 
-nlohmann::json missionsCarFollowPointJson = {
+inline const nlohmann::json missionsCarFollowPointJson = {
     {"missionsType", "MissionsCarFollowPoint"},
     {"datasets", {
         {"GNSS_position", {32.1994253, 119.5074, 0.0}},
@@ -39,57 +41,57 @@ nlohmann::json missionsCarFollowPointJson = {
     }}
 };
 
-nlohmann::json missionsCarFollowDroneJson = {
+inline const nlohmann::json missionsCarFollowDroneJson = {
     {"missionsType", "MissionsCarFollowDrone"},
     {"datasets", nullptr}
 };
 
-nlohmann::json missionsUAVLifecycleActivateJson = {
+inline const nlohmann::json missionsUAVLifecycleActivateJson = {
     {"missionsType", "MissionsUAVLifecycleActivate"},
     {"datasets", nlohmann::json::array()}
 };
 
-nlohmann::json missionsLifecycleDeactivateJson = {
+inline const nlohmann::json missionsLifecycleDeactivateJson = {
     {"missionsType", "MissionsLifecycleDeactivate"},
     {"datasets", nlohmann::json::array()}
 };
 
-nlohmann::json missionsUAVFinishedFlagJson = {
+inline const nlohmann::json missionsUAVFinishedFlagJson = {
     {"missionsType", "MissionsUAVFinishedFlag"},
     {"datasets", nullptr}
 };
 
-nlohmann::json missionsAddUGVTasksJson = {
+inline const nlohmann::json missionsAddUGVTasksJson = {
     {"missionsType", "MissionsAddUGVTasks"},
     {"datasets", nullptr}
 };
 
-nlohmann::json missionsHoverJson = {
+inline const nlohmann::json missionsHoverJson = {
     {"missionsType", "MissionsHover"},
     {"datasets", nullptr}
 };
 
-nlohmann::json missionsTractorSimpleJson = {
+inline const nlohmann::json missionsTractorSimpleJson = {
     {"missionsType", "MissionsTractorSimple"},
     {"datasets", nullptr}
 };
 
-nlohmann::json missionsCaterpillarRunJson = {
+inline const nlohmann::json missionsCaterpillarRunJson = {
     {"missionsType", "MissionsCaterpillarRun"},
     {"datasets", nullptr}
 };
 
-nlohmann::json missionsCaterpillarFollowPointJson = {
+inline const nlohmann::json missionsCaterpillarFollowPointJson = {
     {"missionsType", "MissionsCaterpillarFollowPoint"},
     {"datasets", nullptr}
 };
 
-nlohmann::json missionsDroneDirectPursuitCaterpillarJson = {
+inline const nlohmann::json missionsDroneDirectPursuitCaterpillarJson = {
     {"missionsType", "MissionsDroneDirectPursuitCaterpillar"},
     {"datasets", nullptr}
 };
 
-nlohmann::json missionAccelerationJson = {
+inline const nlohmann::json missionAccelerationJson = {
     {"missionsType", "MissionsAcceleration"},
     {"datasets", {
         {"acc_x", 0.5},
@@ -98,7 +100,7 @@ nlohmann::json missionAccelerationJson = {
     }}
 };
 
-nlohmann::json missionAttitudeJson = {
+inline const nlohmann::json missionAttitudeJson = {
     {"missionsType", "MissionsAttitude"},
     {"datasets", {
         {"q_d", {1.0, 0.0, 0.0, 0.0}},
@@ -107,7 +109,7 @@ nlohmann::json missionAttitudeJson = {
     }}
 };
 
-nlohmann::json missionDTSTLandJson = {
+inline const nlohmann::json missionDTSTLandJson = {
     {"missionsType", "MissionsDTSTLand"},
     {"datasets", nullptr}
 };
