@@ -4,20 +4,20 @@
 #include "behaviortree_cpp/bt_factory.h"
 #include "uav_base_bt.hpp"
 
+int main()
+{
+    MqttHandle &mission = MqttHandle::get_instance();
+    mission.subscribe_topic(
+        "/status/uav1/MS/missionsList",
+        "/pub/cross/vars");
 
-class ObsTes:public MqttObserver {
-    void update(mqtt::const_message_ptr msg) {
-        std::cout<<msg->get_payload_str()<<'\n';
-        std::cout<<msg->get_topic()<<'\n';
-    }
-};
-
-int main() {
-    MqttHandle& mission = MqttHandle::get_instance();
-    mission.set_vehicle_by_id("uav1");
-    mission.subscribe_topic();
-
-    ObsTes ts;
+    MqttObserver ts{
+        .cb = [](mqtt::const_message_ptr msg)
+        {
+            auto msgs = msg->get_payload_str();
+            std::cout << msgs << '\n';
+        },
+        .topic = "/pub/cross/vars"};
     mission.attach(ts);
     std::this_thread::sleep_for(std::chrono::seconds(30));
     // mission.set_vehicle_by_id("uav1");

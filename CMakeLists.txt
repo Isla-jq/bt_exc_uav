@@ -27,6 +27,10 @@ add_executable(main
     ${PROJECT_SOURCE_DIR}/src/mqtt_base.cpp
     ${PROJECT_SOURCE_DIR}/src/uav_base_bt.cpp)
 
+add_executable(test
+    ${PROJECT_SOURCE_DIR}/src/test.cpp
+)
+
 target_include_directories(bsp INTERFACE
     ${PROJECT_SOURCE_DIR}/include
     ${PROJECT_SOURCE_DIR}/thirdparty/behaviortree-cpp/include)
@@ -35,6 +39,10 @@ target_link_libraries(main
     PahoMqttCpp::paho-mqttpp3
     nlohmann_json::nlohmann_json
     bsp
+    behaviortree_cpp
+)
+
+target_link_libraries(test
     behaviortree_cpp
 )
 

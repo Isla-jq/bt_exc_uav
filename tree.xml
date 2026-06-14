@@ -1,8 +1,10 @@
  <root main_tree_to_execute = "MainTree" BTCPP_format="4">
      <BehaviorTree ID="MainTree">
-        <Sequence name="root_sequence">
-            <Takeoff   name="take_off"/>
-            <Land    name="land"/>
-        </Sequence>
+        <Repeat num_cycles="-1">
+            <Sequence name="root_sequence">
+                <Takeoff   name="take_off"/>
+                <Land    name="land"/>
+            </Sequence>
+        </Repeat>
      </BehaviorTree>
  </root>

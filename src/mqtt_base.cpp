@@ -24,12 +24,6 @@ MqttHandle::MqttHandle() : client(SERVER_ADDRESS, CLIENT_ID),
         std::cerr << "Error: " << exc.what() << std::endl;
     }
 }
-void MqttHandle::subscribe_topic()
-{
-    client.subscribe("/status/" + vehicle_id + "/MS/missionsList", 0)->wait();
-    client.subscribe("/pub/cross/vars", 0)->wait();
-
-}
 
 void MessageCallback::message_arrived(mqtt::const_message_ptr msg)
 {
@@ -37,15 +31,8 @@ void MessageCallback::message_arrived(mqtt::const_message_ptr msg)
     instance.notify(msg);
 }
 
-void MqttHandle::set_vehicle_by_id(std::string vehicle_id)
-{
-    this->vehicle_id = vehicle_id;
-}
-
-
-void MqttHandle::mqtt_require_cmd_list()
-{
-    
+void MqttHandle::mqtt_require_cmd_list(const std::string vehicle_id)
+{  
     std::string topic = "/command/" + vehicle_id + "/MS";
     nlohmann::json j;
     j["method"] = "request_missions_list";
@@ -55,20 +42,7 @@ void MqttHandle::mqtt_require_cmd_list()
     std::this_thread::sleep_for(std::chrono::seconds(3));
 }
 
-void MqttHandle::append_mission(const Mission &mission)
-{
-    std::string topic = "/command/" + vehicle_id + "/MS";
-    nlohmann::json j;
-    j["method"] = "append_mission";
-    j["mission"]["missionsType"] = mission.missionsType;
-    j["mission"]["datasets"] = mission.datasets;
-    const std::string payload(j.dump());
-    auto tok = client.publish(topic, payload.data(), payload.size(), 1, false);
-    tok->wait();
-    std::this_thread::sleep_for(std::chrono::microseconds(500));
-}
-
-void MqttHandle::append_mission_from_str(const std::string mission_str)
+void MqttHandle::append_mission_from_str(const std::string vehicle_id, const std::string mission_str)
 {
     std::string topic = "/command/" + vehicle_id + "/MS";
     auto tok = client.publish(topic, mission_str.data(), mission_str.size(), 1, false);
@@ -76,7 +50,7 @@ void MqttHandle::append_mission_from_str(const std::string mission_str)
     std::this_thread::sleep_for(std::chrono::microseconds(500));
 }
 
-void MqttHandle::append_mission_from_json(nlohmann::json mission_json)
+void MqttHandle::append_mission_from_json(const std::string vehicle_id, nlohmann::json mission_json)
 {
     std::string topic = "/command/" + vehicle_id + "/MS";
     nlohmann::json j;
@@ -88,7 +62,7 @@ void MqttHandle::append_mission_from_json(nlohmann::json mission_json)
     std::this_thread::sleep_for(std::chrono::microseconds(500));
 }
 
-void MqttHandle::start_mission()
+void MqttHandle::start_mission(const std::string vehicle_id)
 {
 
     std::string topic = "/command/" + vehicle_id + "/MS";
